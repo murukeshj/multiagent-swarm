@@ -16,7 +16,7 @@ You're going to build exactly that, in 60 minutes, around a Deal Desk scenario. 
 You need a workspace API key on the Console (multi-agent is currently in research preview — your workspace may need to be granted access).
 
 ```bash
-cd 03-specialist-swarm
+cd multiagent-swarm   # run every script from this folder; IDs are saved to relative paths
 pip install -r requirements.txt
 export ANTHROPIC_API_KEY="sk-ant-..."
 ```
@@ -33,7 +33,9 @@ Three cards in [`scenario-cards.md`](./scenario-cards.md). Each gives you a coor
 
 3. **Upload the skills.** Run `python upload_skills.py`. This packages the custom skills in `skills/` and uploads them via the Skills API. Each specialist gets the skill that matches its domain.
 
-4. **Run the deal.** Run `python run_deal_desk.py`. This:
+4. **Create the environment.** Run `python setup_environment.py`. This saves the cloud environment ID to `.environment_id`, which `run_deal_desk.py` needs.
+
+5. **Run the deal.** Run `python run_deal_desk.py`. This:
    - Uploads the synthetic RFP (`synthetic-data/rfp-acme-corp.md`) as a file
    - Starts a session against the coordinator
    - Asks the coordinator to produce a full proposal response
